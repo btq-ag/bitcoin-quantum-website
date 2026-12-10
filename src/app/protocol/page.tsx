@@ -66,9 +66,10 @@ const specs = [
   { val: '8',      unit: ' MB',      label: 'Per-block size limit' },
 ];
 
+/* RPC ports match CBaseChainParams. 8334 and 18334 are the incoming Tor ports. */
 const netparams = [
-  { net: 'Mainnet', rpc: '8334',  p2p: '9333',  prefix: 'b, D, dbtc' },
-  { net: 'Testnet', rpc: '18334', p2p: '19333', prefix: 'n, tdbt'   },
+  { net: 'Mainnet', rpc: '8332',  p2p: '9333',  prefix: 'b, D, dbtc' },
+  { net: 'Testnet', rpc: '18332', p2p: '19333', prefix: 'n, tdbt'   },
   { net: 'Regtest', rpc: '18443', p2p: '19444', prefix: 'n, rdbt'   },
 ];
 

@@ -76,7 +76,7 @@ daemon=1
 rpcuser=btquser
 rpcpassword=btqpass123
 rpcallowip=127.0.0.1
-rpcport=18334
+rpcport=18332
 rpcbind=127.0.0.1
 port=19333
 listen=1
@@ -567,8 +567,8 @@ nvidia-smi --query-gpu=driver_version --format=csv
 
 | Network  | RPC Port | P2P Port | Address Prefix |
 |----------|----------|----------|----------------|
-| Mainnet  | 8334     | 9333     | b, D, dbtc     |
-| Testnet  | 18334    | 19333    | n, tdbt        |
+| Mainnet  | 8332     | 9333     | b, D, dbtc     |
+| Testnet  | 18332    | 19333    | n, tdbt        |
 | Regtest  | 18443    | 19444    | n, rdbt        |
 
 ---
