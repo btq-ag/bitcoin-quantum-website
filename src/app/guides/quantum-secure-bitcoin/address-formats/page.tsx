@@ -66,7 +66,7 @@ const REFERENCES: Reference[] = [
 ];
 
 const DESC =
-  'A 1,312-byte Dilithium public key never lands in an address. Hash160 holds ECDSA and ' +
+  'A 2,592-byte Dilithium5 public key never lands in an address. Hash160 holds ECDSA and ' +
   'legacy Dilithium addresses to 20 bytes; current Dilithium destinations commit to a ' +
   '32-byte Merkle root under P2MR. Prefixes, bech32m, and why address reuse matters more ' +
   'than ever.';
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
   ...socialMeta({
     title: 'Quantum-Safe Addresses',
     description:
-      'Why a 1,312-byte post-quantum public key still produces a short address.',
+      'Why a 2,592-byte post-quantum public key still produces a short address.',
     path: '/guides/quantum-secure-bitcoin/address-formats',
     type: 'article',
   }),
@@ -111,7 +111,7 @@ export default function AddressFormatsGuide() {
   return (
     <GuideLayout
       title="Quantum-Safe Addresses"
-      description="A 1,312-byte public key still yields a short address, because an address commits to a key rather than carrying one. Hash160 does that for ECDSA and for BTQ's original Dilithium format; today's Dilithium destinations commit to a 32-byte Merkle root under P2MR."
+      description="A 2,592-byte public key still yields a short address, because an address commits to a key rather than carrying one. Hash160 does that for ECDSA and for BTQ's original Dilithium format; today's Dilithium destinations commit to a 32-byte Merkle root under P2MR."
       tableOfContents={TABLE_OF_CONTENTS}
       slug="/guides/quantum-secure-bitcoin/address-formats"
     >
@@ -119,7 +119,7 @@ export default function AddressFormatsGuide() {
         <h2>The Hash160 Trick</h2>
         <p>
           One of the most common misconceptions about post-quantum Bitcoin addresses is that they must
-          be enormous &mdash; after all, if the public key is 1,312 bytes, wouldn&rsquo;t the address
+          be enormous &mdash; after all, if the public key is 2,592 bytes, wouldn&rsquo;t the address
           be correspondingly large? The answer is no, thanks to a design decision Satoshi made in 2009.
         </p>
         <p>
@@ -129,7 +129,7 @@ export default function AddressFormatsGuide() {
           checksum to create the address you see in wallets.
         </p>
         <p>
-          The same construction works on a Dilithium key. Take the 1,312-byte public key, apply
+          The same construction works on a Dilithium5 key. Take the 2,592-byte public key, apply
           SHA256, then RIPEMD160, and you get a 20-byte key ID &mdash; exactly the size of a Bitcoin
           ECDSA key ID. BTQ&rsquo;s original Dilithium address format did precisely this, and testnet
           still carries outputs of that shape.<Cite n={3} />
@@ -149,7 +149,7 @@ export default function AddressFormatsGuide() {
           not a key</strong>. Whether it commits to a 20-byte key ID or a 32-byte Merkle root, the
           Dilithium public key itself never appears on-chain until you spend. Twelve bytes of
           difference does not change the economics &mdash; both are trivially small next to the
-          1,312-byte key they stand in for.
+          2,592-byte key they stand in for.
         </p>
         <p>
           The commitment also carries a security benefit: it provides pre-image resistance. A quantum
@@ -271,7 +271,7 @@ export default function AddressFormatsGuide() {
           from the public key is infeasible classically). A quantum attacker can.
         </p>
         <p>
-          With Dilithium, the same dynamic applies: the public key (1,312 bytes) appears in the witness
+          With Dilithium5, the same dynamic applies: the public key (2,592 bytes) appears in the witness
           when you spend. If you reuse the address and receive more funds, those funds are protected only
           by the Hash160 &mdash; which remains quantum-safe &mdash; <em>but</em> the full Dilithium
           public key is now in the blockchain history. A future quantum computer capable of breaking

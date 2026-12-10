@@ -3,7 +3,7 @@ import GuideLayout from '../../_components/GuideLayout';
 import { socialMeta } from '@/lib/seo';
 
 const TABLE_OF_CONTENTS = [
-  { id: 'the-20x-problem', title: 'The 20x Problem' },
+  { id: 'the-40x-problem', title: 'The 40x Problem' },
   { id: 'block-capacity', title: 'Block Capacity Impact' },
   { id: 'witness-discount', title: 'The Witness Discount Question' },
   { id: 'chain-growth', title: 'Chain Growth and Node Viability' },
@@ -13,11 +13,11 @@ const TABLE_OF_CONTENTS = [
 ];
 
 const DESC =
-  'Dilithium signatures are 34x larger than ECDSA. That cascades through block sizes, ' +
+  'Dilithium5 signatures are 64x larger than ECDSA. That cascades through block sizes, ' +
   'witness economics, emission schedules, and chain growth. A technical analysis of the tradeoffs.';
 
 export const metadata: Metadata = {
-  title: 'The 20x Problem: Why Quantum-Resistant Transactions Need Bigger Blocks',
+  title: 'The 40x Problem: Why Quantum-Resistant Transactions Need Bigger Blocks',
   description: DESC,
   keywords: [
     'Bitcoin block size',
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: '/guides/quantum-secure-bitcoin/block-size-tradeoffs' },
   ...socialMeta({
-    title: 'The 20x Problem',
+    title: 'The 40x Problem',
     description: 'Why quantum-resistant transactions need bigger blocks, and what that costs.',
     path: '/guides/quantum-secure-bitcoin/block-size-tradeoffs',
     type: 'article',
@@ -43,14 +43,14 @@ interface Reference {
   cite: React.ReactNode;
 }
 
-const REPO = 'https://github.com/btq-ag/btq-core/blob/v0.3.0-testnet';
+const REPO = 'https://github.com/btq-ag/btq-core/blob/v0.6.0-testnet';
 
 const REFERENCES: Reference[] = [
   {
     id: 'ref-1',
     cite: (
       <>
-        BTQ-Core consensus parameters (v0.3.0-testnet): block size, weight, sigops, and witness scale
+        BTQ-Core consensus parameters (v0.6.0-testnet): block size, weight, sigops, and witness scale
         in{' '}
         <a href={`${REPO}/src/consensus/consensus.h`} target="_blank" rel="noopener noreferrer">
           consensus.h
@@ -72,7 +72,7 @@ const REFERENCES: Reference[] = [
     cite: (
       <>
         Open Quantum Safe.{' '}
-        <em>Post-quantum signature sizes</em> (ML-DSA 2,420 bytes; FALCON ~666; SPHINCS+ 7,856 to 49,856).{' '}
+        <em>Post-quantum signature sizes</em> (ML-DSA-87 4,627 bytes; FALCON ~666; SPHINCS+ 7,856 to 49,856).{' '}
         <a href="https://openquantumsafe.org/liboqs/algorithms/" target="_blank" rel="noopener noreferrer">
           openquantumsafe.org
         </a>
@@ -122,7 +122,7 @@ const REFERENCES: Reference[] = [
         ). Because weight = 15 &times; (non-witness size) + (total size), weight reaches its cap before
         serialized size does for any transaction that carries non-witness data, so weight &mdash; not the
         8 MB figure &mdash; is the binding constraint. A weight-full block of ordinary two-input
-        Dilithium payments holds ~800 transactions and is ~6.1 MB on disk (~8.8 GB/day); the 8 MB block
+        Dilithium5 P2MR payments holds ~462 transactions (~7.7 TPS at 1-minute blocks) and is ~6.8 MB on disk (~9.7 GB/day); the 8 MB block
         and ~11.5 GB/day figures are the asymptotic ceiling, approached only by witness-dominated blocks
         where non-witness data is negligible. The Bitcoin and BTQ columns above are stated as this
         serialized ceiling and computed the same way, so the comparison is like-for-like. The per-block
@@ -151,7 +151,7 @@ const CHAIN_GROWTH = [
 export default function BlockSizeTradeoffsGuide() {
   return (
     <GuideLayout
-      title="The 20x Problem"
+      title="The 40x Problem"
       description="Why quantum-resistant transactions need bigger blocks, and how every parameter change cascades through emission schedules, witness economics, chain growth, and node viability."
       tableOfContents={TABLE_OF_CONTENTS}
       slug="/guides/quantum-secure-bitcoin/block-size-tradeoffs"
@@ -165,25 +165,28 @@ export default function BlockSizeTradeoffsGuide() {
         'post-quantum Bitcoin',
       ]}
     >
-      <section id="the-20x-problem">
-        <h2>The 20x Problem</h2>
+      <section id="the-40x-problem">
+        <h2>The 40x Problem</h2>
         <p>
           A typical Bitcoin transaction with two inputs and two outputs (the shape most planning
           models use as the reference) is roughly 372 bytes. The same transaction signed with
-          Dilithium2 is approximately 7,636 bytes, about 20 times larger. This single ratio drives
-          nearly every protocol-level change required to build a quantum-resistant Bitcoin.
+          Dilithium5 (ML-DSA-87) inside P2MR is approximately 14,646 bytes, roughly 39 times (nearly
+          40x) larger. This single ratio drives nearly every protocol-level change required to build a
+          quantum-resistant Bitcoin.
         </p>
         <p>
-          The size increase comes from the witness data. Each input carries its own Dilithium witness
-          stack: a 2,421-byte signature (2,420 bytes plus one byte for the sighash type) and a 1,312-byte
-          public key, roughly 3,733 bytes per input. Compare that to ECDSA&rsquo;s ~72-byte signature and
-          33-byte compressed public key. The transaction header, input outpoints, and output scripts stay
-          roughly the same size. The authentication data is what explodes.
+          The size increase comes from the witness data. Each input carries its own Dilithium5 P2MR
+          witness stack: a 4,628-byte signature element (4,627 bytes plus one byte for the sighash
+          type), a 2,596-byte leaf script carrying the 2,592-byte public key, a 1-byte depth-0 control
+          block, and 8 bytes of framing &mdash; 7,233 bytes per input. Compare that to ECDSA&rsquo;s
+          ~72-byte signature and 33-byte compressed public key. The transaction header, input
+          outpoints, and output scripts stay roughly the same size. The authentication data is what
+          explodes.
         </p>
         <p>
           This is not a flaw in Dilithium. It is the cost of quantum resistance. Every post-quantum
           signature scheme produces larger signatures than ECDSA: FALCON signatures are ~666 bytes,
-          ML-DSA (Dilithium) signatures are ~2,420 bytes, and SPHINCS+ signatures range from 7,856 to
+          ML-DSA-87 (Dilithium5) signatures are 4,627 bytes, and SPHINCS+ signatures range from 7,856 to
           49,856 bytes.<Cite n={2} /> No known post-quantum scheme matches ECDSA&rsquo;s compactness. The
           question is not whether transactions get larger, but how to absorb the increase.
         </p>
@@ -197,23 +200,29 @@ export default function BlockSizeTradeoffsGuide() {
           With 372-byte ECDSA transactions, that fits approximately 10,750 transactions per block.
         </p>
         <p>
-          With 7,636-byte Dilithium transactions, the same 4 MB block fits approximately 520
-          transactions, a 20x reduction in throughput at the same block size. To maintain even
+          With 14,646-byte Dilithium5 transactions, the same 4 MB block fits approximately 273
+          transactions, nearly a 40x reduction in throughput at the same block size. To maintain even
           Bitcoin&rsquo;s current transaction throughput (already considered low), you need larger blocks.
         </p>
         <p>
           The BTQ project raised <code>MAX_BLOCK_SERIALIZED_SIZE</code> to 8 MB and{' '}
           <code>MAX_BLOCK_WEIGHT</code> to 8,000,000 weight units. The binding consensus limit is block
           weight, not serialized size,<Cite n={5} /> so a weight-full block of ordinary two-input
-          Dilithium transactions holds roughly 800 of them. (Dividing the 8 MB size cap by transaction
-          size suggests ~1,050, but a block of that many would exceed the 8 MW weight limit.) The sigops
-          limit was doubled to 80,000 to cover the validation cost of the larger signatures.<Cite n={1} />
+          Dilithium5 P2MR transactions holds roughly 462 of them (~7.7 TPS at 1-minute blocks; single-input
+          P2MR spends fit up to ~915 per block, or ~15.3 TPS). (Dividing the 8 MB size cap by the
+          14,646-byte transaction size suggests ~546, but a block of that many would exceed the 8 MW
+          weight limit.) The sigops rules were also adapted for Dilithium5: Dilithium checksig opcodes
+          cost 50 sigops against ECDSA&rsquo;s 1, and P2MR leaves enforce a per-input validation-weight
+          budget (2,829 per Dilithium5 check under the mainnet <code>dilithium_limits</code> deployment,
+          which also doubles the block sigops cap from 80,000 to 160,000; <code>v0.6.0-testnet</code>{' '}
+          retains the 80,000 cap).<Cite n={1} />
         </p>
         <p>
           Other protocol limits needed adjustment too: <code>MAX_SCRIPT_ELEMENT_SIZE</code> rose from 520
           bytes to 15,000 (to fit Dilithium5 signatures plus keys on the stack),{' '}
           <code>MAX_SCRIPT_SIZE</code> rose to 100,000 bytes (for complex multi-sig scripts), and{' '}
-          <code>MAX_PROTOCOL_MESSAGE_LENGTH</code> rose to 70 MB (to handle P2P block propagation).<Cite n={1} />
+          <code>MAX_PROTOCOL_MESSAGE_LENGTH</code> is set to 9 MB (<code>MAX_BLOCK_SERIALIZED_SIZE</code>{' '}
+          plus 1 MB headroom for P2P block propagation).<Cite n={1} />
         </p>
       </section>
 
@@ -229,8 +238,8 @@ export default function BlockSizeTradeoffsGuide() {
         </p>
         <p>
           For quantum-resistant transactions, where the witness dominates transaction size, the discount
-          matters even more. Without it, Dilithium&rsquo;s 3,733-byte witness costs the same block weight
-          as 3,733 bytes of UTXO data, erasing any economic signal about what is prunable.
+          matters even more. Without it, Dilithium5&rsquo;s 7,233-byte witness costs the same block weight
+          as 7,233 bytes of UTXO data, erasing any economic signal about what is prunable.
         </p>
         <p>
           The BTQ project initially disabled the witness discount (setting weight equal to serialized
@@ -245,10 +254,10 @@ export default function BlockSizeTradeoffsGuide() {
           The fix was to restore and increase the witness scale factor to 16 (up from Bitcoin&rsquo;s 4),
           so witness data counts at 1/16 weight.<Cite n={1} /> That stronger discount reflects the reality
           that in a Dilithium world, an even larger share of each transaction is prunable witness data.
-          The per-input witness overhead (3,733 bytes) at the 1/16 discount contributes ~233 virtual bytes
+          The per-input witness overhead (7,233 bytes) at the 1/16 discount contributes ~452 virtual bytes
           to the block (weight &divide; 16), versus ~26 virtual bytes for ECDSA&rsquo;s ~105-byte witness
-          under Bitcoin&rsquo;s 1/4 discount. In summary, the heavier discount narrows the gap from ~36x in raw witness
-          bytes to ~9x in block-weight terms. This softens the cost, but does not erase it.
+          under Bitcoin&rsquo;s 1/4 discount. In summary, the heavier discount narrows the gap from ~69x in raw witness
+          bytes to ~17x in block-weight terms. This softens the cost, but does not erase it.
         </p>
       </section>
 
@@ -284,8 +293,8 @@ export default function BlockSizeTradeoffsGuide() {
           The ceiling rows are the absolute serialized maximum, 8 MB per block × 1,440 blocks per day, a
           worst case scenario for an early network.<Cite n={5} /> In practice BTQ blocks are far from full during
           bootstrapping; the realistic rows assume blocks about half full, the standard planning baseline.
-          A full block of ordinary two-input Dilithium payments is itself weight-limited to ~6.1 MB
-          (~8.8 GB/day); the 11.5 GB/day ceiling is approached only by witness-dominated blocks. The
+          A full block of ordinary two-input Dilithium5 P2MR payments is itself weight-limited to ~6.8 MB
+          (~9.7 GB/day); the 11.5 GB/day ceiling is approached only by witness-dominated blocks. The
           limits still matter because they define the maximum stress the network can sustain, and an
           attacker with enough funds could fill blocks toward this level.
         </p>
@@ -306,7 +315,7 @@ export default function BlockSizeTradeoffsGuide() {
           Block timing interacts with the emission schedule in ways that are easily misunderstood. BTQ
           adopted 1-minute blocks (10x faster than Bitcoin) to compensate for the reduced per-block
           transaction capacity. Faster blocks mean more total block space per hour, partially offsetting
-          the 20x transaction size increase.<Cite n={1} />
+          the ~39x transaction size increase.<Cite n={1} />
         </p>
         <p>
           But Bitcoin&rsquo;s halving schedule is defined in block count, not clock time. With
@@ -318,8 +327,9 @@ export default function BlockSizeTradeoffsGuide() {
           The fix is to scale the interval proportionally: 2,100,000 blocks (10x the Bitcoin interval) at
           1-minute spacing reproduces the same ~4-year halving cadence. The block reward was set to 5 BTQ
           (against Bitcoin&rsquo;s initial 50 BTC), with the same 21 million total supply cap. The
-          difficulty retarget window was set to 20,160 blocks (2 weeks at 1-minute spacing, matching
-          Bitcoin&rsquo;s 2-week retarget).<Cite n={1} />
+          legacy difficulty retarget window was set to 20,160 blocks (2 weeks at 1-minute spacing,
+          matching Bitcoin&rsquo;s 2-week retarget), later superseded by per-block LWMA retargeting from
+          block 1.<Cite n={1} />
         </p>
         <p>
           Getting these parameters right is critical. Errors in the emission schedule affect miner

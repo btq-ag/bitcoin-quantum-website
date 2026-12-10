@@ -290,7 +290,7 @@ export default function TransactionTypesPage() {
                   bech32, Taproot and wsh multisig — so existing wallets, exchanges and tools
                   can move value from day one. Alongside them runs the post-quantum family:
                   Dilithium signatures inside BIP-360 Pay-to-Merkle-Root outputs, where a
-                  1,312-byte public key stays hidden behind a 32-byte Merkle root until the
+                  2,592-byte public key stays hidden behind a 32-byte Merkle root until the
                   moment it is spent.
                 </p>
                 <p className="reveal d2">

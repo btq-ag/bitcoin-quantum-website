@@ -47,10 +47,10 @@ const REFERENCES: Reference[] = [
     id: 'ref-2',
     cite: (
       <>
-        BTQ-Core (v0.4.2-testnet): Dilithium2 parameter set &mdash; 2,420-byte signature,
-        1,312-byte public key &mdash; documented in{' '}
-        <a href={`${REPO}/src/script/script.h#L27`} target="_blank" rel="noopener noreferrer">
-          script.h L27
+        BTQ-Core (v0.6.0-testnet): Dilithium5 (ML-DSA-87) parameter set &mdash; 4,627-byte signature,
+        2,592-byte public key &mdash; defined in{' '}
+        <a href="https://github.com/btq-ag/btq-core/blob/v0.6.0-testnet/src/crypto/dilithium_wrapper.h#L16-L18" target="_blank" rel="noopener noreferrer">
+          dilithium_wrapper.h L16&ndash;18
         </a>
         .
       </>
@@ -172,7 +172,7 @@ export default function MiningAndBootstrappingGuide() {
   return (
     <GuideLayout
       title="Mining a Quantum-Resistant Network"
-      description="The proof-of-work algorithm doesn't change. Existing mining hardware works. But payout transactions are 15x larger, and you can't bootstrap a network in secret when the whole point is transparency."
+      description="The proof-of-work algorithm doesn't change. Existing mining hardware works. But payout transactions are ~30x larger, and you can't bootstrap a network in secret when the whole point is transparency."
       tableOfContents={TABLE_OF_CONTENTS}
       slug="/guides/quantum-secure-bitcoin/mining-and-bootstrapping"
     >
@@ -288,10 +288,12 @@ export default function MiningAndBootstrappingGuide() {
           ECDSA signature + 33-byte public key), well within standard transaction size limits.
         </p>
         <p>
-          With Dilithium signatures, each spent input contributes ~3,732 bytes of witness data (2,420-byte
-          signature + 1,312-byte public key).<Cite n={2} /><Cite n={6} /> A single transaction spending 100 Dilithium inputs would carry
-          roughly 373 KB of witness data alone (100 &times; 3,732) &mdash; well past practical transaction size
-          limits. The number of <em>recipients</em> is nearly free; the number of Dilithium-signed <em>inputs</em>
+          With Dilithium5 (ML-DSA-87) signatures, each spent P2MR input contributes ~7,233 bytes of witness
+          data (4,628-byte signature with sighash byte + 2,596-byte leaf script carrying the 2,592-byte
+          public key + control block and framing).<Cite n={2} /><Cite n={6} /> A single transaction spending
+          100 Dilithium5 inputs would carry roughly 723 KB of witness data alone (100 &times; 7,233) &mdash;
+          well past the 400,000-weight-unit standard transaction limit (~50 P2MR inputs). The number of{' '}
+          <em>recipients</em> is nearly free; the number of Dilithium-signed <em>inputs</em>
           is what explodes.
         </p>
         <p>
@@ -302,7 +304,7 @@ export default function MiningAndBootstrappingGuide() {
         </p>
         <p>
           Fee implications multiply quickly. A Dilithium payout that spends 15 inputs costs several times the
-          fees of an equivalent Bitcoin batch, because fees track witness weight and the witnesses are ~35x
+          fees of an equivalent Bitcoin batch, because fees track witness weight and the witnesses are ~69x
           larger per input.<Cite n={3} /> Pool operators must choose whether to absorb these fees (reducing margins), pass
           them to miners (reducing miner income), or adopt a hybrid approach. This is a real operational cost of
           quantum resistance that cannot be optimized away &mdash; larger signatures mean more block space
@@ -346,7 +348,7 @@ export default function MiningAndBootstrappingGuide() {
         <p>
           Mining pools accumulate many small UTXOs &mdash; one per block mined. Before these can be used
           in payout transactions, they often need to be consolidated into fewer, larger UTXOs. With
-          Dilithium, each consolidation input adds ~3,732 bytes of witness data, limiting how many UTXOs
+          Dilithium5, each consolidation input adds ~7,233 bytes of witness data, limiting how many UTXOs
           can be combined in a single transaction.
         </p>
         <p>
