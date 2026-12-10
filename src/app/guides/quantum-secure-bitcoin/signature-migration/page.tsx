@@ -92,7 +92,7 @@ const REFERENCES: Reference[] = [
     cite: (
       <>
         Open Quantum Safe.{' '}
-        <em>ML-DSA parameter sets</em> (ML-DSA-44: 1,312 / 2,560 / 2,420 bytes).{' '}
+        <em>ML-DSA parameter sets</em> (ML-DSA-87: 2,592 / 4,896 / 4,627 bytes).{' '}
         <a href="https://openquantumsafe.org/liboqs/algorithms/sig/ml-dsa.html" target="_blank" rel="noopener noreferrer">
           openquantumsafe.org
         </a>
@@ -141,11 +141,11 @@ export const metadata: Metadata = {
 };
 
 const SIZE_ROWS = [
-  { component: 'Public key', ecdsa: '33 bytes', dilithium: '1,312 bytes', ratio: '40x' },
-  { component: 'Signature', ecdsa: '~72 bytes', dilithium: '2,420 bytes', ratio: '34x' },
-  { component: 'Private key', ecdsa: '32 bytes', dilithium: '2,560 bytes', ratio: '80x' },
-  { component: 'Per-input witness', ecdsa: '~105 bytes', dilithium: '~3,733 bytes', ratio: '36x' },
-  { component: '2-in/2-out transaction', ecdsa: '~372 bytes', dilithium: '~7,636 bytes', ratio: '20x' },
+  { component: 'Public key', ecdsa: '33 bytes', dilithium: '2,592 bytes', ratio: '79x' },
+  { component: 'Signature', ecdsa: '~72 bytes', dilithium: '4,627 bytes', ratio: '64x' },
+  { component: 'Private key', ecdsa: '32 bytes', dilithium: '4,896 bytes', ratio: '153x' },
+  { component: 'Per-input witness', ecdsa: '~105 bytes', dilithium: '~7,233 bytes', ratio: '69x' },
+  { component: '2-in/2-out transaction', ecdsa: '~372 bytes', dilithium: '~14,646 bytes', ratio: '39x' },
 ];
 
 const OPCODES = [
@@ -249,20 +249,21 @@ export default function SignatureMigrationGuide() {
           is that this guarantee is expected to hold against both classical and quantum adversaries.
         </p>
         <p>
-          The BTQ project chose Dilithium2 (NIST Security Level 2, equivalent to 128-bit quantum
-          security) as its default parameter set. Higher security levels (Dilithium3 at Level 3,
-          Dilithium5 at Level 5) are available in the codebase but produce even larger keys and
-          signatures. Level 2 represents the pragmatic balance: adequate security margin against
-          foreseeable quantum threats while minimizing the size penalty that propagates through every
-          layer of the system.
+          The BTQ project ships Dilithium5 (ML-DSA-87, NIST Security Category 5, comparable in
+          strength to AES-256 exhaustive key search) as its sole consensus parameter set, upgraded
+          from Dilithium2 in <code>v0.6.0-testnet</code>. Rather than targeting the minimum security
+          margin with Dilithium2 (Level 2) or Dilithium3 (Level 3), BTQ takes NIST&rsquo;s highest
+          standardized ML-DSA security category up front, accepting the larger keys and signatures in
+          exchange for maximum long-term margin against advances in lattice cryptanalysis.
         </p>
       </section>
 
       <section id="size-comparison">
         <h2>The Size Comparison</h2>
         <p>
-          The most consequential difference between ECDSA and Dilithium is not speed. Dilithium
-          verification (~1.5ms) is actually faster than ECDSA verification (~2ms). It is size.<Cite n={6} />
+          The most consequential difference between ECDSA and Dilithium is not verification latency
+          &mdash; Dilithium5 verification takes fractions of a millisecond on modern CPUs &mdash; it
+          is size.<Cite n={6} />
         </p>
         <div className="table-wrap size-table">
           <table>
@@ -270,7 +271,7 @@ export default function SignatureMigrationGuide() {
               <tr>
                 <th>Component</th>
                 <th>ECDSA</th>
-                <th>Dilithium2</th>
+                <th>Dilithium5</th>
                 <th>Ratio</th>
               </tr>
             </thead>
@@ -290,7 +291,7 @@ export default function SignatureMigrationGuide() {
           Every one of these size increases propagates through the system: block sizes must grow to
           maintain throughput, network message limits must increase for block propagation, script
           size limits must accommodate larger stack elements, and wallet storage expands significantly.
-          The 20x transaction size increase is the single most important number in quantum-resistant
+          The ~39x transaction size increase is the single most important number in quantum-resistant
           Bitcoin design. Every engineering decision downstream flows from it.
         </p>
       </section>
@@ -387,7 +388,7 @@ export default function SignatureMigrationGuide() {
         </p>
         <ul>
           <li>
-            <strong>Unencrypted storage</strong>: Dilithium private keys (2,560 bytes each) are stored
+            <strong>Unencrypted storage</strong>: Dilithium5 private keys (4,896 bytes each) are stored
             under a <code>DILITHIUM_KEY</code> record type, keyed by the 20-byte key ID (the same
             RIPEMD160(SHA256(pubkey)) hash used for addresses).
           </li>
