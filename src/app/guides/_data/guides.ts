@@ -80,7 +80,8 @@ export const RELEASED_GUIDES: GuideListing[] = [
       {
         date: '2026-12-10',
         summary:
-          'Updated the Dilithium signature size reference to shipped Dilithium5 (4,627 bytes).',
+          'Added the shipped Dilithium5 signature size (4,627 bytes) next to the Dilithium2 size ' +
+          'in the sigop DoS history, and noted the 50-sigop Dilithium cost introduced in v0.4.0-testnet.',
       },
     ],
     title: 'Why Taproot Is Quantum-Vulnerable',

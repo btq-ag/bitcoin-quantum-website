@@ -66,8 +66,8 @@ const REFERENCES: Reference[] = [
 ];
 
 const DESC =
-  'A 2,592-byte Dilithium5 public key never lands in an address. Hash160 holds ECDSA and ' +
-  'legacy Dilithium addresses to 20 bytes; current Dilithium destinations commit to a ' +
+  'A 2,592-byte Dilithium5 public key never lands in an address. Hash160 holds ECDSA ' +
+  'addresses, and BTQ\'s original Dilithium2 addresses, to 20 bytes; current Dilithium destinations commit to a ' +
   '32-byte Merkle root under P2MR. Prefixes, bech32m, and why address reuse matters more ' +
   'than ever.';
 
@@ -111,7 +111,7 @@ export default function AddressFormatsGuide() {
   return (
     <GuideLayout
       title="Quantum-Safe Addresses"
-      description="A 2,592-byte public key still yields a short address, because an address commits to a key rather than carrying one. Hash160 does that for ECDSA and for BTQ's original Dilithium format; today's Dilithium destinations commit to a 32-byte Merkle root under P2MR."
+      description="A 2,592-byte public key still yields a short address, because an address commits to a key rather than carrying one. Hash160 does that for ECDSA and did it for BTQ's original Dilithium2 format; today's Dilithium destinations commit to a 32-byte Merkle root under P2MR."
       tableOfContents={TABLE_OF_CONTENTS}
       slug="/guides/quantum-secure-bitcoin/address-formats"
     >
@@ -129,10 +129,11 @@ export default function AddressFormatsGuide() {
           checksum to create the address you see in wallets.
         </p>
         <p>
-          The same construction works on a Dilithium5 key. Take the 2,592-byte public key, apply
+          The same construction works on a Dilithium key of any size. Take the public key, apply
           SHA256, then RIPEMD160, and you get a 20-byte key ID &mdash; exactly the size of a Bitcoin
-          ECDSA key ID. BTQ&rsquo;s original Dilithium address format did precisely this, and testnet
-          still carries outputs of that shape.<Cite n={3} />
+          ECDSA key ID. BTQ&rsquo;s original Dilithium address format did precisely this with
+          1,312-byte Dilithium2 keys (BTQ moved to Dilithium5 in <code>v0.6.0-testnet</code>), and
+          testnet still carries outputs of that shape.<Cite n={3} />
         </p>
         <p>
           That format is now historical. Dilithium was consolidated into <strong>P2MR</strong>

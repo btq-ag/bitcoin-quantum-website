@@ -211,8 +211,9 @@ export default function BlockSizeTradeoffsGuide() {
           Dilithium5 P2MR transactions holds roughly 462 of them (~7.7 TPS at 1-minute blocks; single-input
           P2MR spends fit up to ~915 per block, or ~15.3 TPS). (Dividing the 8 MB size cap by the
           14,646-byte transaction size suggests ~546, but a block of that many would exceed the 8 MW
-          weight limit.) The sigops rules were also adapted for Dilithium5: Dilithium checksig opcodes
-          cost 50 sigops against ECDSA&rsquo;s 1, and P2MR leaves enforce a per-input validation-weight
+          weight limit.) The sigops rules were also adapted for Dilithium: since{' '}
+          <code>v0.4.0-testnet</code>, Dilithium checksig opcodes cost 50 sigops against ECDSA&rsquo;s 1,
+          and P2MR leaves enforce a per-input validation-weight
           budget (2,829 per Dilithium5 check under the mainnet <code>dilithium_limits</code> deployment,
           which also doubles the block sigops cap from 80,000 to 160,000; <code>v0.6.0-testnet</code>{' '}
           retains the 80,000 cap).<Cite n={1} />
