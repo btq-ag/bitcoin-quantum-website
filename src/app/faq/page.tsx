@@ -78,7 +78,7 @@ const faqData: FAQItem[] = [
     category: 'technical',
     question: 'How does BTQ mining work?',
     answer:
-      "Same SHA-256 proof-of-work as Bitcoin — existing ASIC miners work without modification. The reward structure and halving schedule are preserved. Two things differ: the target block time is 1 minute (not Bitcoin's 10), and the block size limit is 8 MB instead of 1 MB, sized for larger post-quantum signatures.",
+      "Same SHA-256 proof-of-work as Bitcoin — existing ASIC miners work without modification. The reward structure and halving schedule are preserved. Three things differ: the target block time is 1 minute (not Bitcoin's 10), difficulty retargets every block rather than every 2,016, and the block size limit is 8 MB instead of Bitcoin's ~4 MB, sized for larger post-quantum signatures.",
   },
   {
     id: 10,
@@ -92,7 +92,7 @@ const faqData: FAQItem[] = [
     category: 'trading',
     question: 'What are the transaction fees?',
     answer:
-      "Same fee market as Bitcoin: paid per byte, set by congestion, mined by whoever bids highest. Post-quantum signatures are larger, so the 8 MB block size keeps per-byte fees competitive with what Bitcoin users already expect.",
+      "Same fee market as Bitcoin: fees are paid per virtual byte, set by congestion, and won by whoever bids highest. Post-quantum signatures are much larger, so a Dilithium spend takes more block space than an ECDSA one. BTQ counts signature (witness) data at one-sixteenth weight, against Bitcoin's one-quarter, and doubles the block weight limit, which reduces what that extra size costs.",
   },
   {
     id: 12,

@@ -161,6 +161,11 @@ export default function TestnetPage() {
               <span className="foot ml-foot reveal">
                 Available for Windows and Linux · build from source on macOS
               </span>
+              <span className="foot ml-foot reveal">
+                v0.6.0-testnet started a new Dilithium5 chain. Wallets, addresses and data
+                directories from the Dilithium2 testnet (v0.5.0 and earlier) do not work on it:
+                start with an empty data directory and a new wallet.
+              </span>
             </div>
           </header>
 
@@ -185,7 +190,8 @@ export default function TestnetPage() {
                       >
                         BTQ-Core releases page
                       </a>
-                      . Verify checksums, then extract.
+                      . Releases are not signed yet and ship without checksums, so download
+                      only from that page. Then extract.
                     </p>
                   </div>
                 </li>
