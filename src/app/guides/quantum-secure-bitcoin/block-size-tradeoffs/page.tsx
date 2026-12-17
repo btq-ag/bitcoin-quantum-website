@@ -122,7 +122,7 @@ const REFERENCES: Reference[] = [
         ). Because weight = 15 &times; (non-witness size) + (total size), weight reaches its cap before
         serialized size does for any transaction that carries non-witness data, so weight &mdash; not the
         8 MB figure &mdash; is the binding constraint. A weight-full block of ordinary two-input
-        Dilithium5 P2MR payments holds ~462 transactions (~7.7 TPS at 1-minute blocks) and is ~6.8 MB on disk (~9.7 GB/day); the 8 MB block
+        Dilithium5 P2MR payments holds about 460 transactions (about 7.7 theoretical TPS at 1-minute blocks) and is ~6.8 MB on disk (~9.7 GB/day); the 8 MB block
         and ~11.5 GB/day figures are the asymptotic ceiling, approached only by witness-dominated blocks
         where non-witness data is negligible. The Bitcoin and BTQ columns above are stated as this
         serialized ceiling and computed the same way, so the comparison is like-for-like. The per-block
@@ -195,21 +195,24 @@ export default function BlockSizeTradeoffsGuide() {
       <section id="block-capacity">
         <h2>Block Capacity Impact</h2>
         <p>
-          Bitcoin&rsquo;s block weight limit is 4,000,000 weight units (4 MW), which translates to a
-          maximum serialized block size of roughly 4 MB once you account for the SegWit witness discount.
-          With 372-byte ECDSA transactions, that fits approximately 10,750 transactions per block.
+          Bitcoin limits blocks to 4,000,000 weight units (4 MW), not to a byte count. Because of the
+          SegWit witness discount, a block&rsquo;s serialized size depends on its mix of transactions, so
+          dividing 4 MB by a transaction&rsquo;s size does not give a per-block transaction count.
         </p>
         <p>
-          With 14,646-byte Dilithium5 transactions, the same 4 MB block fits approximately 273
-          transactions, nearly a 40x reduction in throughput at the same block size. To maintain even
-          Bitcoin&rsquo;s current transaction throughput (already considered low), you need larger blocks.
+          The 39x size ratio still sets the problem. Each 14,646-byte Dilithium5 payment takes far more
+          block space than a 372-byte ECDSA payment, so a chain that carries them needs a larger block
+          budget to keep a useful payment rate.
         </p>
         <p>
           The BTQ project raised <code>MAX_BLOCK_SERIALIZED_SIZE</code> to 8 MB and{' '}
           <code>MAX_BLOCK_WEIGHT</code> to 8,000,000 weight units. The binding consensus limit is block
-          weight, not serialized size,<Cite n={5} /> so a weight-full block of ordinary two-input
-          Dilithium5 P2MR transactions holds roughly 462 of them (~7.7 TPS at 1-minute blocks; single-input
-          P2MR spends fit up to ~915 per block, or ~15.3 TPS). (Dividing the 8 MB size cap by the
+          weight, not serialized size.<Cite n={5} /> In the two-input, two-output, single-key P2MR model,
+          each payment weighs 17,316 WU. The 8 million WU consensus ceiling allows about 460 of them per
+          block (about 7.7 theoretical TPS at a 60-second target); single-input P2MR spends fit about 915
+          per block, or about 15.3 TPS. The default miner template caps blocks at 7.6 million WU and
+          reserves 4,000 WU, which allows about 438 two-input payments (about 7.3 TPS). These are capacity
+          estimates for this transaction shape, not measured throughput. (Dividing the 8 MB size cap by the
           14,646-byte transaction size suggests ~546, but a block of that many would exceed the 8 MW
           weight limit.) The sigops rules were also adapted for Dilithium: since{' '}
           <code>v0.4.0-testnet</code>, Dilithium checksig opcodes cost 50 sigops against ECDSA&rsquo;s 1,

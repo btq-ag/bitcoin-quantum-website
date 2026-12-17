@@ -55,8 +55,14 @@ export const RELEASED_GUIDES: GuideListing[] = [
     slug: 'block-size-tradeoffs',
     href: '/guides/quantum-secure-bitcoin/block-size-tradeoffs',
     datePublished: '2026-06-04',
-    dateModified: '2026-12-10',
+    dateModified: '2026-12-17',
     changes: [
+      {
+        date: '2026-12-17',
+        summary:
+          'Replaced the size-based throughput comparison with weight-based capacity estimates ' +
+          '(about 460 two-input P2MR payments per block at the consensus ceiling).',
+      },
       {
         date: '2026-12-10',
         summary:
@@ -93,8 +99,14 @@ export const RELEASED_GUIDES: GuideListing[] = [
     slug: 'address-formats',
     href: '/guides/quantum-secure-bitcoin/address-formats',
     datePublished: '2026-06-17',
-    dateModified: '2026-06-17',
+    dateModified: '2026-12-17',
     changes: [
+      {
+        date: '2026-12-17',
+        summary:
+          'Corrected the mainnet Base58 prefix to X..., re-verified the prefixes against ' +
+          'v0.6.0-testnet, and noted that legacy Dilithium outputs were on the replaced Dilithium2 testnet.',
+      },
       {
         date: '2026-12-10',
         summary:
@@ -117,8 +129,14 @@ export const RELEASED_GUIDES: GuideListing[] = [
     slug: 'mining-and-bootstrapping',
     href: '/guides/quantum-secure-bitcoin/mining-and-bootstrapping',
     datePublished: '2026-07-29',
-    dateModified: '2026-07-29',
+    dateModified: '2026-12-17',
     changes: [
+      {
+        date: '2026-12-17',
+        summary:
+          'Updated the LWMA averaging window from 45 to 144 blocks and LWMA activation on ' +
+          'testnet to block 1, and moved the source links to v0.6.0-testnet.',
+      },
       {
         date: '2026-12-10',
         summary:

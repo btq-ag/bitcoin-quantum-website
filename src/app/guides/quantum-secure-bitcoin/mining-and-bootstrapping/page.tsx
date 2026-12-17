@@ -17,7 +17,7 @@ interface Reference {
   cite: React.ReactNode;
 }
 
-const REPO = 'https://github.com/btq-ag/btq-core/blob/v0.4.2-testnet';
+const REPO = 'https://github.com/btq-ag/btq-core/blob/v0.6.0-testnet';
 
 function Cite({ n }: { n: number }) {
   return (
@@ -60,7 +60,7 @@ const REFERENCES: Reference[] = [
     id: 'ref-3',
     cite: (
       <>
-        BTQ-Core (v0.4.2-testnet): <code>MAX_BLOCK_WEIGHT</code> of 8,000,000 and a{' '}
+        BTQ-Core (v0.6.0-testnet): <code>MAX_BLOCK_WEIGHT</code> of 8,000,000 and a{' '}
         <code>WITNESS_SCALE_FACTOR</code> of 16 &mdash; four times Bitcoin&rsquo;s witness
         discount factor &mdash; in{' '}
         <a href={`${REPO}/src/consensus/consensus.h#L15`} target="_blank" rel="noopener noreferrer">
@@ -78,16 +78,16 @@ const REFERENCES: Reference[] = [
     id: 'ref-4',
     cite: (
       <>
-        BTQ-Core (v0.4.2-testnet): mainnet <code>nPowTargetSpacing</code> of 60 seconds and{' '}
+        BTQ-Core (v0.6.0-testnet): mainnet <code>nPowTargetSpacing</code> of 60 seconds and{' '}
         <code>nSubsidyHalvingInterval</code> of 2,100,000 blocks &mdash; ten times
         Bitcoin&rsquo;s interval, preserving the ~4-year halving cadence at 1-minute blocks
         &mdash; in{' '}
-        <a href={`${REPO}/src/kernel/chainparams.cpp#L75`} target="_blank" rel="noopener noreferrer">
-          chainparams.cpp L75
+        <a href={`${REPO}/src/kernel/chainparams.cpp#L89`} target="_blank" rel="noopener noreferrer">
+          chainparams.cpp L89
         </a>{' '}
         and{' '}
-        <a href={`${REPO}/src/kernel/chainparams.cpp#L92`} target="_blank" rel="noopener noreferrer">
-          L92
+        <a href={`${REPO}/src/kernel/chainparams.cpp#L75`} target="_blank" rel="noopener noreferrer">
+          L75
         </a>
         .
       </>
@@ -97,19 +97,18 @@ const REFERENCES: Reference[] = [
     id: 'ref-5',
     cite: (
       <>
-        BTQ-Core (v0.4.2-testnet): from the height set by <code>nLWMAHeight</code>, difficulty
+        BTQ-Core (v0.6.0-testnet): from the height set by <code>nLWMAHeight</code> (block 1 on
+        mainnet and testnet), difficulty
         retargets every block on a linearly-weighted moving average rather than Bitcoin&rsquo;s
         2,016-block window &mdash;{' '}
         <a href={`${REPO}/src/pow.cpp#L25`} target="_blank" rel="noopener noreferrer">
           pow.cpp L25
         </a>
-        , window constant (45) in{' '}
-        <a href={`${REPO}/src/consensus/params.h#L143`} target="_blank" rel="noopener noreferrer">
-          params.h L143
+        ; the window, <code>nLWMAWindow</code> of 144 blocks, and the reasons for that value are in{' '}
+        <a href={`${REPO}/src/consensus/params.h#L126-L152`} target="_blank" rel="noopener noreferrer">
+          params.h L126&ndash;152
         </a>
-        . Since <code>bc42fcb4</code> (2 August 2026) the window is a per-network consensus
-        parameter, <code>nLWMAWindow</code>, still defaulting to 45 with no chainparams override, so
-        candidate values can be swept in tests without a rebuild.
+        . Earlier releases used a 45-block window.
       </>
     ),
   },
@@ -219,17 +218,19 @@ export default function MiningAndBootstrappingGuide() {
           mining Bitcoin. The block header format and the Merkle tree construction are inherited from Bitcoin
           Core. The difficulty adjustment is not: BTQ retargets on <em>every</em> block using a linearly
           weighted moving average, rather than Bitcoin&rsquo;s 2,016-block window &mdash; active from block 1
-          on mainnet, and from height 300,000 on testnet.<Cite n={5} /> That changes how often the target
+          on mainnet and testnet.<Cite n={5} /> That changes how often the target
           moves, not what a miner computes: the hashing your ASIC performs is identical either way.
         </p>
         <p>
-          The averaging window is <strong>45 blocks as of <code>v0.4.2-testnet</code></strong>, and it is a
-          tuning parameter rather than a settled constant &mdash; it was moved out of a compile-time constant
-          into per-network consensus parameters in August 2026 specifically so candidate values could be
-          swept and measured.<Cite n={5} /> Expect this number to move. The window trades two failure modes
-          against each other: a shorter window absorbs a hashrate burst with less overshoot, while a longer
-          one recovers faster once the burst leaves. Neither end dominates, which is why the value is settled
-          empirically rather than by argument.<Cite n={7} />
+          The averaging window is <strong>144 blocks as of <code>v0.6.0-testnet</code></strong>, about 2.4
+          hours at 1-minute spacing. Earlier releases used 45. The change answers an April 2026 testnet event,
+          in which a 164-block hashrate burst drove difficulty far above baseline and then left it below
+          baseline for hours, a stretch of cheap blocks that rewards on-off mining.<Cite n={5} /> The window trades two failure modes against each
+          other. A short window lets a brief burst dominate the average, so difficulty overshoots and then
+          undershoots. A long window damps that swing but takes longer to recover after hashrate changes.
+          In a replay of the April event, the undershoot disappears at a window of about 130 blocks, while
+          recovery time keeps growing with the window; 144 sits just above that point. The window is a
+          consensus parameter, so changing it on a live chain is a hard fork.<Cite n={7} />
         </p>
       </section>
 
