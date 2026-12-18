@@ -23,13 +23,13 @@ const dmSans = DM_Sans({
   subsets: ["latin"],
 });
 
-// Site-wide default (home overrides with the same string). 163 chars:
-// names the fork, the NIST primitive, supply + PoW continuity, and the
-// live-testnet status for SERP CTR and AI-citation freshness.
+// Site-wide default (home overrides with the same string). 164 chars:
+// names the codebase, the NIST primitive, the supply cap and PoW. See the
+// note in page.tsx on why it does not say "fork of Bitcoin".
 const DESCRIPTION =
-  'Bitcoin Quantum (BTQ) is a quantum-resistant fork of Bitcoin with ' +
-  'NIST-standardized Dilithium signatures. Same 21M supply and SHA-256 ' +
-  'proof-of-work — testnet live.';
+  'Bitcoin Quantum (BTQ) is a quantum-resistant blockchain built from ' +
+  'Bitcoin Core, with NIST-standardized Dilithium signatures. 21M supply ' +
+  'cap, SHA-256 proof-of-work.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
