@@ -66,8 +66,8 @@ const REFERENCES: Reference[] = [
 ];
 
 const DESC =
-  'A 1,312-byte Dilithium public key never lands in an address. How BTQ keeps ' +
-  'quantum-safe addresses short: Hash160, P2MR Merkle roots, prefixes and bech32m.';
+  'A Dilithium public key runs to thousands of bytes but never lands in an address. ' +
+  'How BTQ keeps addresses short: Hash160, P2MR Merkle roots, prefixes and bech32m.';
 
 export const metadata: Metadata = {
   title: { absolute: 'Quantum-Safe Addresses: How BTQ Keeps Them Small' },

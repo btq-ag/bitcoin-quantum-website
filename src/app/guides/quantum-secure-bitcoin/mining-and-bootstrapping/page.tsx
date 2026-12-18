@@ -152,7 +152,7 @@ const REFERENCES: Reference[] = [
 
 const DESC =
   'SHA-256 proof-of-work is unchanged, so existing ASICs work. But payout transactions ' +
-  'grow 15x, and an honest launch needs different infrastructure than Bitcoin had.';
+  'grow many times larger, and an honest launch needs different infrastructure.';
 
 export const metadata: Metadata = {
   title: { absolute: 'Mining a Quantum-Resistant Network: What Changes' },
