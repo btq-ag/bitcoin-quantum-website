@@ -13,11 +13,11 @@ const TABLE_OF_CONTENTS = [
 ];
 
 const DESC =
-  'Dilithium signatures are 34x larger than ECDSA. That cascades through block sizes, ' +
-  'witness economics, emission schedules, and chain growth. A technical analysis of the tradeoffs.';
+  'Dilithium signatures are 34x larger than ECDSA. How that cascades through block ' +
+  'sizes, witness economics, emission schedules and chain growth.';
 
 export const metadata: Metadata = {
-  title: 'The 20x Problem: Why Quantum-Resistant Transactions Need Bigger Blocks',
+  title: { absolute: 'Why Quantum-Resistant Transactions Need Bigger Blocks' },
   description: DESC,
   keywords: [
     'Bitcoin block size',

@@ -66,13 +66,11 @@ const REFERENCES: Reference[] = [
 ];
 
 const DESC =
-  'A 1,312-byte Dilithium public key never lands in an address. Hash160 holds ECDSA and ' +
-  'legacy Dilithium addresses to 20 bytes; current Dilithium destinations commit to a ' +
-  '32-byte Merkle root under P2MR. Prefixes, bech32m, and why address reuse matters more ' +
-  'than ever.';
+  'A 1,312-byte Dilithium public key never lands in an address. How BTQ keeps ' +
+  'quantum-safe addresses short: Hash160, P2MR Merkle roots, prefixes and bech32m.';
 
 export const metadata: Metadata = {
-  title: 'Quantum-Safe Addresses: How BTQ Keeps Them Small',
+  title: { absolute: 'Quantum-Safe Addresses: How BTQ Keeps Them Small' },
   description: DESC,
   alternates: { canonical: '/guides/quantum-secure-bitcoin/address-formats' },
   ...socialMeta({

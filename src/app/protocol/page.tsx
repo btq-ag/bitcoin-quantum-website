@@ -13,7 +13,7 @@ const PROTOCOL_DESC =
   'signed with NIST-standardized CRYSTALS-Dilithium primitives.';
 
 export const metadata: Metadata = {
-  title: 'Protocol',
+  title: 'Post-Quantum Protocol and Network Parameters',
   description: PROTOCOL_DESC,
   keywords: [
     'Bitcoin Quantum protocol',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: '/protocol' },
   ...socialMeta({
-    title: 'Protocol | Bitcoin Quantum',
+    title: 'Post-Quantum Protocol and Network Parameters | Bitcoin Quantum',
     description: PROTOCOL_DESC,
     path: '/protocol',
     type: 'article',
@@ -106,6 +106,22 @@ const refs = [
     href: 'https://docs.bitcoinquantum.com/mining/guide',
     cta: 'Read the guide',
     external: true,
+  },
+  {
+    tag: 'Guide',
+    title: 'From ECDSA to Dilithium',
+    body: "What changing Bitcoin's signature algorithm requires: new opcodes, size impacts, wallet changes, and running both schemes in one block.",
+    href: '/guides/quantum-secure-bitcoin/signature-migration',
+    cta: 'Read the guide',
+    external: false,
+  },
+  {
+    tag: 'Guide',
+    title: 'Why Taproot Is Quantum-Vulnerable',
+    body: "Taproot's key-path spend exposes the public key on-chain. Why BTQ puts Dilithium in BIP-360 P2MR outputs instead.",
+    href: '/guides/quantum-secure-bitcoin/taproot-quantum-vulnerability',
+    cta: 'Read the guide',
+    external: false,
   },
 ];
 
