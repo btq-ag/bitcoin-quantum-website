@@ -26,6 +26,8 @@ export function useTheme() {
     } catch {
       /* ignore — fall back to light */
     }
+    // localStorage and matchMedia exist only in the browser; the server renders light, then this syncs.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setThemeState(next);
     applyTheme(next);
   }, []);
