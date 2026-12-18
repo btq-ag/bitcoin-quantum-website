@@ -104,7 +104,7 @@ export default function GuidesHub() {
                         <span className="ratio">&rarr;</span>
                       </div>
                       <p className="detail">
-                        Every address and spend type BTQ ships — five ECDSA, five Dilithium
+                        Every address and spend type BTQ ships — four ECDSA, four Dilithium
                         P2MR — each linked to a confirmed testnet transaction to inspect in
                         the explorer.
                       </p>

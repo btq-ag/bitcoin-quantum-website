@@ -99,7 +99,7 @@ const resources: Resource[] = [
   {
     tag: 'Field guide',
     title: 'Transaction types',
-    body: 'Every address and spend type BTQ ships — five ECDSA, five Dilithium P2MR — each linked to a confirmed testnet transaction to inspect.',
+    body: 'Every address and spend type BTQ ships — four ECDSA, four Dilithium P2MR — each linked to a confirmed testnet transaction to inspect.',
     href: '/transaction-types',
     cta: 'Browse the types',
     external: false,
