@@ -17,10 +17,14 @@ function body(): string {
 
   return `# Bitcoin Quantum (BTQ)
 
-> Bitcoin Quantum is a quantum-resistant fork of Bitcoin. It preserves Bitcoin's
-> UTXO model, SHA-256 proof-of-work and 21 million coin supply cap, and replaces
-> ECDSA transaction signatures with NIST-standardized CRYSTALS-Dilithium
-> (ML-DSA, FIPS 204). A public testnet is live; mainnet has not launched.
+> Bitcoin Quantum is a quantum-resistant blockchain built from Bitcoin Core. It
+> preserves Bitcoin's UTXO model, SHA-256 proof-of-work and 21 million coin supply
+> cap, and replaces ECDSA transaction signatures with NIST-standardized
+> CRYSTALS-Dilithium (ML-DSA, FIPS 204). A public testnet is live; mainnet has not
+> launched.
+
+BTQ is a separate chain with its own genesis block, not a fork of the Bitcoin
+chain. BTC balances do not carry over.
 
 Key network parameters: 21,000,000 BTQ maximum supply; 1 minute target block
 time; 8 MB per-block size limit; CRYSTALS-Dilithium (ML-DSA) signatures per NIST

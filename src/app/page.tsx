@@ -9,9 +9,13 @@ import '@/components/v2/v2.css';
 // template only fires when a page sets a string title; .absolute opts
 // out of the template). `og:site_name` from layout.tsx still shows
 // "Bitcoin Quantum" above this in link previews.
+// 164 chars: names the codebase, the NIST primitive, the supply cap and
+// PoW. "Built from Bitcoin Core", not "fork of Bitcoin": BTQ is a separate
+// chain with its own genesis, and BTC balances do not carry over.
 const HOME_DESC =
-  'Bitcoin rebuilt on post-quantum cryptography. ' +
-  'Same 21 million coins, same proof-of-work network.';
+  'Bitcoin Quantum (BTQ) is a quantum-resistant blockchain built from ' +
+  'Bitcoin Core, with NIST-standardized Dilithium signatures. 21M supply ' +
+  'cap, SHA-256 proof-of-work.';
 
 export const metadata: Metadata = {
   // Browser tab gets the brand explicitly (template doesn't apply to
@@ -46,8 +50,9 @@ const HOME_SCHEMA = {
     name: 'Bitcoin Quantum',
     alternateName: 'BTQ',
     description:
-      "Bitcoin Quantum (BTQ) is a quantum-resistant fork of Bitcoin. It keeps Bitcoin's " +
-      'UTXO model, SHA-256 proof-of-work and 21 million coin supply cap, and replaces ECDSA ' +
+      'Bitcoin Quantum (BTQ) is a quantum-resistant blockchain built from Bitcoin Core. It ' +
+      "runs as a separate chain with its own genesis block, keeps Bitcoin's UTXO model, " +
+      'SHA-256 proof-of-work and 21 million coin supply cap, and replaces ECDSA ' +
       'transaction signatures with NIST-standardized CRYSTALS-Dilithium (ML-DSA, FIPS 204).',
   },
   mainEntity: {

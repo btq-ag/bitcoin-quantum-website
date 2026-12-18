@@ -15,6 +15,18 @@ function body(): string {
 Allow: /
 Disallow: /api/
 
+# AI search and retrieval bots, listed explicitly so an auditor (human or
+# agent) can verify at a glance that nothing here blocks Perplexity, OpenAI or
+# Anthropic crawlers. A crawler that matches a named group ignores the wildcard
+# group, so this group must repeat every rule above.
+User-Agent: PerplexityBot
+User-Agent: GPTBot
+User-Agent: ChatGPT-User
+User-Agent: ClaudeBot
+User-Agent: anthropic-ai
+Allow: /
+Disallow: /api/
+
 Host: ${SITE_URL}
 Sitemap: ${SITE_URL}/sitemap.xml
 
