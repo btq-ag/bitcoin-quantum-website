@@ -114,7 +114,7 @@ const catalogue: TxType[] = [
     type: 'P2MR single-key',
     family: 'Dilithium',
     why: 'Standard post-quantum receive',
-    txid: '18bd0dc86094a8390583fb155313cefae0427dd766fe01c9a328133e4209f4c2',
+    txid: '8481ef3d813f3417c8be571243c38adaca64d874514587b4e4f87f1aa77b6a7a',
   },
   {
     type: 'P2MR OP_TRUE leaf',
