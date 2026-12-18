@@ -23,7 +23,7 @@ const dmSans = DM_Sans({
   subsets: ["latin"],
 });
 
-// Site-wide default (home overrides with the same string). 159 chars:
+// Site-wide default (home overrides with the same string). 163 chars:
 // names the fork, the NIST primitive, supply + PoW continuity, and the
 // live-testnet status for SERP CTR and AI-citation freshness.
 const DESCRIPTION =

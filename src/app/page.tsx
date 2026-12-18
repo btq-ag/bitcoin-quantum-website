@@ -9,7 +9,7 @@ import '@/components/v2/v2.css';
 // template only fires when a page sets a string title; .absolute opts
 // out of the template). `og:site_name` from layout.tsx still shows
 // "Bitcoin Quantum" above this in link previews.
-// 159 chars: names the fork, the NIST primitive, supply + PoW continuity,
+// 163 chars: names the fork, the NIST primitive, supply + PoW continuity,
 // and the live-testnet status for SERP CTR and AI-citation freshness.
 const HOME_DESC =
   'Bitcoin Quantum (BTQ) is a quantum-resistant fork of Bitcoin with ' +
