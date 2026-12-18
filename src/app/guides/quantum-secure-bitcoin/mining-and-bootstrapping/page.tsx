@@ -151,12 +151,11 @@ const REFERENCES: Reference[] = [
 ];
 
 const DESC =
-  'SHA-256 proof-of-work is unchanged — existing ASICs work. But payout transactions ' +
-  'explode in size, and honest bootstrapping requires different infrastructure than ' +
-  'Bitcoin had.';
+  'SHA-256 proof-of-work is unchanged, so existing ASICs work. But payout transactions ' +
+  'grow many times larger, and an honest launch needs different infrastructure.';
 
 export const metadata: Metadata = {
-  title: "Mining a Quantum-Resistant Network: What Changes and What Doesn't",
+  title: { absolute: 'Mining a Quantum-Resistant Network: What Changes' },
   description: DESC,
   alternates: { canonical: '/guides/quantum-secure-bitcoin/mining-and-bootstrapping' },
   ...socialMeta({

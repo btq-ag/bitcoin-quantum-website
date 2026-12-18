@@ -67,6 +67,13 @@ export default function GuideLayout({
     dateModified ?? (listing ? guideDateModified(listing) : undefined) ?? published;
   const changes = listing?.changes ?? [];
 
+  // Every other guide in the series, numbered by its position on /guides.
+  // Without this block a guide's only internal link into the series is the
+  // hub, so the guides pass no link equity or readers to one another.
+  const otherGuides = RELEASED_GUIDES.map((g, i) => ({ ...g, n: i + 1 })).filter(
+    (g) => g.href !== slug
+  );
+
   // The Changes section is rendered by this layout, so it is appended to the
   // contents list here rather than repeated in every guide's TOC array.
   const toc =
@@ -101,7 +108,9 @@ export default function GuideLayout({
     datePublished: published,
     dateModified: modified,
     inLanguage: 'en-US',
-    image: `${SITE_URL}/opengraph-image`,
+    // Each guide has its own opengraph-image.tsx; point at it rather than the
+    // site-wide card so the schema image matches the page's og:image.
+    image: `${canonicalUrl}/opengraph-image`,
     author: { '@type': 'Organization', name: 'Bitcoin Quantum', url: SITE_URL },
     publisher: {
       '@type': 'Organization',
@@ -173,6 +182,26 @@ export default function GuideLayout({
                           <span>Published.</span>
                         </li>
                       </ol>
+                    </section>
+                  )}
+
+                  {otherGuides.length > 0 && (
+                    <section className="guide-more" aria-labelledby="more-guides">
+                      <h2 id="more-guides">More in this series</h2>
+                      <div className="guide-hub">
+                        {otherGuides.map((g) => (
+                          <Link key={g.slug} href={g.href} className="data-row">
+                            <span className="guide-num" aria-hidden="true">{g.n}</span>
+                            <div className="guide-card-body">
+                              <div className="row-head">
+                                <span className="label">{g.title}</span>
+                                <span className="ratio">&rarr;</span>
+                              </div>
+                              <p className="detail">{g.blurb}</p>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
                     </section>
                   )}
                 </div>

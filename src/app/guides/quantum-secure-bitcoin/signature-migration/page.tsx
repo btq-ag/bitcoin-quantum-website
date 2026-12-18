@@ -114,12 +114,11 @@ const REFERENCES: Reference[] = [
 ];
 
 const DESC =
-  "What changing Bitcoin's signature algorithm actually requires: the opcodes, " +
-  'size impacts, wallet changes, and auto-detection needed to run ECDSA and ' +
-  'Dilithium in one blockchain.';
+  "What changing Bitcoin's signature algorithm requires: new opcodes, size impacts, " +
+  'wallet changes, and auto-detection to run ECDSA and Dilithium in one chain.';
 
 export const metadata: Metadata = {
-  title: "From ECDSA to Dilithium: What Changing Bitcoin's Signatures Requires",
+  title: { absolute: "From ECDSA to Dilithium: Changing Bitcoin's Signatures" },
   description: DESC,
   keywords: [
     'ECDSA to Dilithium',
