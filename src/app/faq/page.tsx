@@ -8,15 +8,15 @@ import RevealMount from '@/components/v2/RevealMount';
 import '@/components/v2/v2.css';
 import Link from 'next/link';
 import { breadcrumbSchema } from '@/lib/seo';
-import { RELEASED_GUIDES } from '../guides/_data/guides';
+import { getGuide, type GuideSlug } from '../guides/_data/guides';
 
 interface FAQItem {
   id: number;
   question: string;
   answer: string;
   category: 'general' | 'technical' | 'security' | 'trading';
-  /** Slug of a guide in RELEASED_GUIDES that covers this answer in depth. */
-  guide?: string;
+  /** Guide that covers this answer in depth. Typed, so a bad slug fails the build. */
+  guide?: GuideSlug;
 }
 
 const faqData: FAQItem[] = [
@@ -201,9 +201,7 @@ export default function FAQ() {
               <div className="faq-list reveal">
                 {filteredFAQs.map((faq) => {
                   const open = openItems.includes(faq.id);
-                  const guide = faq.guide
-                    ? RELEASED_GUIDES.find((g) => g.slug === faq.guide)
-                    : undefined;
+                  const guide = faq.guide ? getGuide(faq.guide) : undefined;
                   return (
                     <div key={faq.id} className={`faq-card${open ? ' open' : ''}`}>
                       {/* The question carries heading semantics as well as button

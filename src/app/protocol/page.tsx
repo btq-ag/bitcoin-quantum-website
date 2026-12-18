@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { v2FontClassName } from '@/components/v2/fonts';
 import V2Nav from '@/components/v2/V2Nav';
 import V2Footer from '@/components/v2/V2Footer';
@@ -7,6 +8,7 @@ import RevealMount from '@/components/v2/RevealMount';
 import JsonLd from '@/components/JsonLd';
 import { SITE_NAME, SITE_URL, absoluteUrl, breadcrumbSchema, socialMeta } from '@/lib/seo';
 import '@/components/v2/v2.css';
+import { getGuide, type GuideSlug } from '../guides/_data/guides';
 
 const PROTOCOL_DESC =
   "The architecture of Bitcoin Quantum: Bitcoin Core's UTXO model and SHA-256 proof-of-work, " +
@@ -107,22 +109,21 @@ const refs = [
     cta: 'Read the guide',
     external: true,
   },
-  {
-    tag: 'Guide',
-    title: 'From ECDSA to Dilithium',
-    body: "What changing Bitcoin's signature algorithm requires: new opcodes, size impacts, wallet changes, and running both schemes in one block.",
-    href: '/guides/quantum-secure-bitcoin/signature-migration',
-    cta: 'Read the guide',
-    external: false,
-  },
-  {
-    tag: 'Guide',
-    title: 'Why Taproot Is Quantum-Vulnerable',
-    body: "Taproot's key-path spend exposes the public key on-chain. Why BTQ puts Dilithium in BIP-360 P2MR outputs instead.",
-    href: '/guides/quantum-secure-bitcoin/taproot-quantum-vulnerability',
-    cta: 'Read the guide',
-    external: false,
-  },
+  // Guide cards read title, blurb and href from the guide registry, so they
+  // follow a retitled or moved guide instead of drifting from it.
+  ...(['signature-migration', 'taproot-quantum-vulnerability'] satisfies GuideSlug[]).map(
+    (slug) => {
+      const g = getGuide(slug);
+      return {
+        tag: 'Guide',
+        title: g.title,
+        body: g.blurb,
+        href: g.href,
+        cta: 'Read the guide',
+        external: false,
+      };
+    }
+  ),
 ];
 
 export default function ProtocolPage() {
@@ -220,7 +221,9 @@ export default function ProtocolPage() {
               </div>
               <div className="refs">
                 {refs.map((r, i) => {
-                  const className = `ref-card reveal${i ? ` d${i}` : ''}${r.coming ? ' is-disabled' : ''}`;
+                  // v2.css defines reveal delays d1–d3 only; later cards share the last one.
+                  const delay = Math.min(i, 3);
+                  const className = `ref-card reveal${delay ? ` d${delay}` : ''}${r.coming ? ' is-disabled' : ''}`;
                   const inner = (
                     <>
                       <span className="ref-tag">{r.tag}</span>
@@ -236,6 +239,13 @@ export default function ProtocolPage() {
                       <div key={r.title} className={className} aria-disabled="true">
                         {inner}
                       </div>
+                    );
+                  }
+                  if (!r.external) {
+                    return (
+                      <Link key={r.title} href={r.href} className={className}>
+                        {inner}
+                      </Link>
                     );
                   }
                   return (

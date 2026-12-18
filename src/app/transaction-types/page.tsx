@@ -7,6 +7,7 @@ import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import { SITE_NAME, SITE_URL, absoluteUrl, breadcrumbSchema, socialMeta } from '@/lib/seo';
 import '@/components/v2/v2.css';
+import { getGuide } from '../guides/_data/guides';
 
 const TT_DESC =
   'Every BTQ transaction type: four ECDSA types for Bitcoin compatibility and four ' +
@@ -387,11 +388,11 @@ export default function TransactionTypesPage() {
                   </ul>
                   <p className="under-more">
                     More on this:{' '}
-                    <Link href="/guides/quantum-secure-bitcoin/taproot-quantum-vulnerability">
+                    <Link href={getGuide('taproot-quantum-vulnerability').href}>
                       why Taproot is quantum-vulnerable
                     </Link>{' '}
                     and{' '}
-                    <Link href="/guides/quantum-secure-bitcoin/address-formats">
+                    <Link href={getGuide('address-formats').href}>
                       how BTQ keeps quantum-safe addresses small
                     </Link>
                     .
