@@ -8,8 +8,8 @@ import { SITE_NAME, SITE_URL, absoluteUrl, breadcrumbSchema, socialMeta } from '
 import '@/components/v2/v2.css';
 
 const TT_DESC =
-  'Every BTQ transaction type explained: five ECDSA types kept for Bitcoin compatibility ' +
-  'and five Dilithium P2MR types for post-quantum custody, each linked to a confirmed ' +
+  'Every BTQ transaction type explained: four ECDSA types kept for Bitcoin compatibility ' +
+  'and four Dilithium P2MR types for post-quantum custody, each linked to a confirmed ' +
   'testnet transaction you can inspect in the explorer.';
 
 /** Canonical path of the served PDF (lives in /public). */
@@ -81,12 +81,6 @@ interface TxType {
 /** The guide's full catalogue (its Tables 1 and A), ECDSA family first. */
 const catalogue: TxType[] = [
   {
-    type: 'Legacy P2PKH',
-    family: 'ECDSA',
-    why: 'Classic Bitcoin compatibility',
-    txid: '8491a822c29e9a3a905f50e20e6c13465f36247842dce7afb0c188ca104d629f',
-  },
-  {
     type: 'P2SH-SegWit',
     family: 'ECDSA',
     why: 'Bridge for older SegWit wallets',
@@ -96,13 +90,13 @@ const catalogue: TxType[] = [
     type: 'Bech32 (P2WPKH)',
     family: 'ECDSA',
     why: 'Default modern SegWit receive',
-    txid: '559e061bb24e6ee1c85c132e319223bf9bd9aace9420d65a995d44e1bb1d54e5',
+    txid: '7dd5071685f88c4f6ec162987e0ce4bd60a8914080421bedfa8cdbf3d3aaf5de',
   },
   {
     type: 'Bech32m / Taproot',
     family: 'ECDSA',
     why: 'Advanced ECDSA script trees',
-    txid: '5ed561a69a31c55f73fa566bc1f060539e71167522a6fd9680046d93ed489a22',
+    txid: 'e43b0b6a02e23b312ee3f905a0102b5a9becc1d27bfa51d1496cdc2ef43e499c',
   },
   {
     type: 'wsh 2-of-3 multisig',
@@ -114,7 +108,7 @@ const catalogue: TxType[] = [
     type: 'P2MR single-key',
     family: 'Dilithium',
     why: 'Standard post-quantum receive',
-    txid: '18bd0dc86094a8390583fb155313cefae0427dd766fe01c9a328133e4209f4c2',
+    txid: '8481ef3d813f3417c8be571243c38adaca64d874514587b4e4f87f1aa77b6a7a',
   },
   {
     type: 'P2MR OP_TRUE leaf',
@@ -134,13 +128,10 @@ const catalogue: TxType[] = [
     why: 'The same 2-of-3 rule, threshold-script style',
     txid: 'd1b2602835b76ee714189f70d3a91f5d32fd003ebe283370970a6f3c1f7415c4',
   },
-  {
-    type: 'Legacy Base58 Dilithium',
-    family: 'Dilithium',
-    why: 'Historical format — where BTQ came from',
-    txid: '665eb4ac94212f050a3c5cb8a5eba30666e3a9216611d0f21854fe37a7c14ba4',
-  },
 ];
+
+/** Look up a catalogue row's txid by its type name. */
+const txOf = (type: string) => catalogue.find((t) => t.type === type)!.txid;
 
 /** The guide's §6 — four side-by-side comparisons to learn from. */
 const tours = [
@@ -148,32 +139,32 @@ const tours = [
     title: 'Same send, different witness',
     body: 'An ECDSA bech32 spend next to a Dilithium P2MR spend: the same “send coins” idea, very different witness weight.',
     links: [
-      { label: 'ECDSA bech32', txid: catalogue[2].txid },
-      { label: 'Dilithium P2MR', txid: catalogue[5].txid },
+      { label: 'ECDSA bech32', txid: txOf('Bech32 (P2WPKH)') },
+      { label: 'Dilithium P2MR', txid: txOf('P2MR single-key') },
     ],
   },
   {
     title: 'Same custody, different cryptography',
     body: 'The ECDSA 2-of-3 next to the Dilithium CHECKMULTISIG 2-of-3: the same approval rule, different signature algorithm.',
     links: [
-      { label: 'ECDSA wsh 2-of-3', txid: catalogue[4].txid },
-      { label: 'Dilithium 2-of-3', txid: catalogue[7].txid },
+      { label: 'ECDSA wsh 2-of-3', txid: txOf('wsh 2-of-3 multisig') },
+      { label: 'Dilithium 2-of-3', txid: txOf('P2MR multisig 2-of-3') },
     ],
   },
   {
     title: 'Structure first, signatures second',
     body: 'The bare OP_TRUE leaf first, then a real Dilithium leaf spend: P2MR structure, then Dilithium authorization.',
     links: [
-      { label: 'OP_TRUE leaf', txid: catalogue[6].txid },
-      { label: 'Dilithium P2MR', txid: catalogue[5].txid },
+      { label: 'OP_TRUE leaf', txid: txOf('P2MR OP_TRUE leaf') },
+      { label: 'Dilithium P2MR', txid: txOf('P2MR single-key') },
     ],
   },
   {
     title: 'One rule, two script styles',
     body: 'CHECKMULTISIG Dilithium beside the threshold accumulator: the same 2-of-3 rule expressed two different ways.',
     links: [
-      { label: 'CHECKMULTISIG', txid: catalogue[7].txid },
-      { label: 'Threshold accumulator', txid: catalogue[8].txid },
+      { label: 'CHECKMULTISIG', txid: txOf('P2MR multisig 2-of-3') },
+      { label: 'Threshold accumulator', txid: txOf('P2MR threshold 2-of-3') },
     ],
   },
 ];
@@ -261,7 +252,7 @@ export default function TransactionTypesPage() {
                 Every BTQ spend type, <span className="serif">live on-chain.</span>
               </h1>
               <p className="lead tt-lead ml-lead reveal d2">
-                A Field Guide to BTQ Transaction Types tours the ten address and spend
+                A Field Guide to BTQ Transaction Types tours the eight address and spend
                 constructions BTQ ships — the ECDSA family Bitcoin users already know, and
                 the Dilithium P2MR family that keeps custody post-quantum. Every type comes
                 with a real, confirmed testnet transaction to open in the explorer.
@@ -286,15 +277,15 @@ export default function TransactionTypesPage() {
               </p>
               <div className="statement-foot">
                 <p className="reveal d1">
-                  BTQ keeps the ECDSA address types Bitcoin users know — legacy, P2SH-SegWit,
-                  bech32, Taproot and wsh multisig — so existing wallets, exchanges and tools
+                  BTQ keeps the ECDSA address types Bitcoin users know — P2SH-SegWit, bech32,
+                  Taproot and wsh multisig — so existing wallets, exchanges and tools
                   can move value from day one. Alongside them runs the post-quantum family:
                   Dilithium signatures inside BIP-360 Pay-to-Merkle-Root outputs, where a
                   1,312-byte public key stays hidden behind a 32-byte Merkle root until the
                   moment it is spent.
                 </p>
                 <p className="reveal d2">
-                  For each of the ten types, the guide covers what it is, why BTQ includes it
+                  For each of the eight types, the guide covers what it is, why BTQ includes it
                   and who it is useful for — then points to a mined testnet transaction to
                   inspect: inputs, outputs, script types and witnesses, right in the explorer.
                   Learn by clicking, not just by reading.
@@ -308,10 +299,10 @@ export default function TransactionTypesPage() {
             <div className="wrap">
               <div className="sec-head reveal">
                 <span className="eyebrow">Inside the guide</span>
-                <h2 className="h2">Ten types. All with receipts.</h2>
+                <h2 className="h2">Eight types. All with receipts.</h2>
                 <p className="lead tt-lead ml-lead">
-                  Every address and spend construction BTQ ships, from legacy ECDSA
-                  compatibility to Dilithium post-quantum custody. Each row links to a
+                  Every address and spend construction BTQ ships, from ECDSA compatibility to
+                  Dilithium post-quantum custody. Each row links to a
                   confirmed testnet transaction.
                 </p>
               </div>
@@ -423,7 +414,7 @@ export default function TransactionTypesPage() {
                 <p>
                   The complete 9-page community note by Oscar and Barney Chambers — what every
                   type is, why BTQ ships it, and where to see it live. Written against the
-                  public testnet, with all ten transaction identifiers in the appendix.
+                  earlier Dilithium2 testnet, so its transaction identifiers predate the current chain.
                 </p>
                 <div className="hero-cta">
                   <a href={TT_PDF} className="btn btn-primary">
