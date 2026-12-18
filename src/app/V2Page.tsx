@@ -134,6 +134,8 @@ function HexRows() {
       }
       out.push(parts.join(''));
     }
+    // Random rows must not render on the server (hydration mismatch), so they are set after mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setRows(out);
   }, []);
 
