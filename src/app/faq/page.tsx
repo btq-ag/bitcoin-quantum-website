@@ -8,12 +8,15 @@ import RevealMount from '@/components/v2/RevealMount';
 import '@/components/v2/v2.css';
 import Link from 'next/link';
 import { breadcrumbSchema } from '@/lib/seo';
+import { RELEASED_GUIDES } from '../guides/_data/guides';
 
 interface FAQItem {
   id: number;
   question: string;
   answer: string;
   category: 'general' | 'technical' | 'security' | 'trading';
+  /** Slug of a guide in RELEASED_GUIDES that covers this answer in depth. */
+  guide?: string;
 }
 
 const faqData: FAQItem[] = [
@@ -26,6 +29,7 @@ const faqData: FAQItem[] = [
   },
   {
     id: 2,
+    guide: 'taproot-quantum-vulnerability',
     category: 'security',
     question: 'Why do we need quantum-resistant cryptocurrency?',
     answer:
@@ -33,6 +37,7 @@ const faqData: FAQItem[] = [
   },
   {
     id: 3,
+    guide: 'signature-migration',
     category: 'technical',
     question: 'What cryptographic algorithms does BTQ use?',
     answer:
@@ -40,6 +45,7 @@ const faqData: FAQItem[] = [
   },
   {
     id: 4,
+    guide: 'block-size-tradeoffs',
     category: 'general',
     question: 'How is BTQ different from Bitcoin?',
     answer:
@@ -75,6 +81,7 @@ const faqData: FAQItem[] = [
   },
   {
     id: 9,
+    guide: 'mining-and-bootstrapping',
     category: 'technical',
     question: 'How does BTQ mining work?',
     answer:
@@ -194,6 +201,9 @@ export default function FAQ() {
               <div className="faq-list reveal">
                 {filteredFAQs.map((faq) => {
                   const open = openItems.includes(faq.id);
+                  const guide = faq.guide
+                    ? RELEASED_GUIDES.find((g) => g.slug === faq.guide)
+                    : undefined;
                   return (
                     <div key={faq.id} className={`faq-card${open ? ' open' : ''}`}>
                       {/* The question carries heading semantics as well as button
@@ -225,6 +235,11 @@ export default function FAQ() {
                         hidden={!open}
                       >
                         <p>{faq.answer}</p>
+                        {guide && (
+                          <p className="faq-guide">
+                            In depth: <Link href={guide.href}>{guide.title} &rarr;</Link>
+                          </p>
+                        )}
                       </div>
                     </div>
                   );

@@ -3,14 +3,14 @@ import { v2FontClassName } from '@/components/v2/fonts';
 import V2Nav from '@/components/v2/V2Nav';
 import V2Footer from '@/components/v2/V2Footer';
 import RevealMount from '@/components/v2/RevealMount';
+import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import { SITE_NAME, SITE_URL, absoluteUrl, breadcrumbSchema, socialMeta } from '@/lib/seo';
 import '@/components/v2/v2.css';
 
 const TT_DESC =
-  'Every BTQ transaction type explained: four ECDSA types kept for Bitcoin compatibility ' +
-  'and four Dilithium P2MR types for post-quantum custody, each linked to a confirmed ' +
-  'testnet transaction you can inspect in the explorer.';
+  'Every BTQ transaction type: four ECDSA types for Bitcoin compatibility and four ' +
+  'Dilithium P2MR types, each linked to a confirmed testnet transaction.';
 
 /** Canonical path of the served PDF (lives in /public). */
 const TT_PDF = '/bitcoinquantum_transaction_types.pdf';
@@ -385,6 +385,17 @@ export default function TransactionTypesPage() {
                       <li key={r}><CheckIcon /> {r}</li>
                     ))}
                   </ul>
+                  <p className="under-more">
+                    More on this:{' '}
+                    <Link href="/guides/quantum-secure-bitcoin/taproot-quantum-vulnerability">
+                      why Taproot is quantum-vulnerable
+                    </Link>{' '}
+                    and{' '}
+                    <Link href="/guides/quantum-secure-bitcoin/address-formats">
+                      how BTQ keeps quantum-safe addresses small
+                    </Link>
+                    .
+                  </p>
                 </div>
                 <div className="code reveal d1">
                   <div className="code-bar">
