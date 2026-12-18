@@ -17,7 +17,7 @@ const DESC =
   'sizes, witness economics, emission schedules and chain growth.';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Why Quantum-Resistant Transactions Need Bigger Blocks' },
+  title: { absolute: 'The 20x Problem: Why Quantum-Safe Bitcoin Needs Bigger Blocks' },
   description: DESC,
   keywords: [
     'Bitcoin block size',
