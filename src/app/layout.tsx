@@ -82,27 +82,37 @@ export default function RootLayout({
           data={{
             '@context': 'https://schema.org',
             '@type': 'Organization',
+            '@id': `${SITE_URL}/#organization`,
             name: SITE_NAME,
             alternateName: 'BTQ',
             url: SITE_URL,
             logo: `${SITE_URL}/icon.png`,
+            parentOrganization: {
+              '@type': 'Organization',
+              name: 'BTQ Technologies',
+              url: 'https://www.btq.com',
+            },
             sameAs: [
               X_ACCOUNT_URL,
               'https://github.com/btq-ag/btq-core',
+              'https://docs.bitcoinquantum.com',
+              'https://explorer.bitcoinquantum.com',
+              'https://pool.bitcoinquantum.com',
+              'https://faucet.bitcoinquantum.com',
               'https://t.me/+bE6I4gqX4Vo1ODJh',
               'https://discord.com/invite/bBYD8rBtHm',
             ],
             description:
-              "Bitcoin Quantum is a quantum-resistant cryptocurrency built on Bitcoin's proven architecture with NIST-standardized CRYSTALS-Dilithium signatures.",
+              "Bitcoin Quantum is an independent quantum-resistant blockchain built from Bitcoin Core with NIST-standardized ML-DSA (CRYSTALS-Dilithium) signatures and BIP-360 P2MR outputs.",
           }}
         />
-        {/* Advertises /llms.txt to agents that parse the head rather than
-            robots.txt, which carries the same pointer. Written as JSX rather
-            than via `alternates.types` because Next does not emit that field.
-            React hoists the tag into <head>. */}
+        {/* Advertises /llms.txt and /llms-full.txt to agents that parse the head
+            rather than robots.txt. Written as JSX rather than via
+            `alternates.types` because Next does not emit that field. */}
         <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+        <link rel="alternate" type="text/plain" href="/llms-full.txt" title="llms-full.txt" />
         {/* No `potentialAction`/SearchAction here. The site has no search
-            endpoint — /faq filters by category and ignores a `q` parameter —
+            endpoint (/faq filters by category and ignores a `q` parameter),
             so declaring one would assert something untrue. Google also
             retired the sitelinks searchbox rich result, so it buys nothing.
             Add it back only alongside a real search route. */}
@@ -110,8 +120,10 @@ export default function RootLayout({
           data={{
             '@context': 'https://schema.org',
             '@type': 'WebSite',
+            '@id': `${SITE_URL}/#website`,
             name: SITE_NAME,
             url: SITE_URL,
+            publisher: { '@id': `${SITE_URL}/#organization` },
           }}
         />
         {children}

@@ -4,7 +4,7 @@ import V2Nav from '@/components/v2/V2Nav';
 import V2Footer from '@/components/v2/V2Footer';
 import RevealMount from '@/components/v2/RevealMount';
 import JsonLd from '@/components/JsonLd';
-import { SITE_NAME, SITE_URL, absoluteUrl, breadcrumbSchema, socialMeta } from '@/lib/seo';
+import { SITE_URL, absoluteUrl, breadcrumbSchema, socialMeta } from '@/lib/seo';
 import '@/components/v2/v2.css';
 import Link from 'next/link';
 
@@ -33,10 +33,10 @@ export const metadata: Metadata = {
 
 /**
  * Tracks the latest *published* btq-core GitHub release, which is what the
- * download button resolves to — not the newest tag in the source tree.
+ * download button resolves to, not the newest tag in the source tree.
  * Bump on each release.
  */
-const BTQ_CORE_VERSION = '0.4.0-testnet';
+const BTQ_CORE_VERSION = '0.6.0-testnet';
 
 const TESTNET_SCHEMA = {
   '@context': 'https://schema.org',
@@ -45,18 +45,19 @@ const TESTNET_SCHEMA = {
   name: 'BTQ Core',
   alternateName: 'Bitcoin Quantum Core',
   description:
-    'The Bitcoin Quantum full-node implementation. Forked from Bitcoin Core and extended ' +
-    'with CRYSTALS-Dilithium (ML-DSA, NIST FIPS 204) signatures and BIP-360 P2MR outputs.',
+    'The Bitcoin Quantum full-node implementation. Built from Bitcoin Core and extended ' +
+    'with NIST FIPS 204 ML-DSA-87 (Dilithium5) signatures and BIP-360 P2MR outputs.',
   applicationCategory: 'DeveloperApplication',
   applicationSubCategory: 'Cryptocurrency full node',
   operatingSystem: 'Windows, Linux',
   softwareVersion: BTQ_CORE_VERSION,
   downloadUrl: 'https://github.com/btq-ag/btq-core/releases',
+  codeRepository: 'https://github.com/btq-ag/btq-core',
   softwareHelp: { '@type': 'CreativeWork', url: 'https://docs.bitcoinquantum.com/mining/guide' },
   license: 'https://opensource.org/license/mit',
   isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+  author: { '@id': `${SITE_URL}/#organization` },
   url: absoluteUrl('/testnet'),
 };
 
@@ -107,9 +108,17 @@ const resources: Resource[] = [
   {
     tag: 'Pool',
     title: 'Mining pool',
-    body: 'The public testnet pool — point your hashpower here to start earning testnet BTQ.',
+    body: 'The public testnet SHA-256 pool. Point your hashpower here to start earning testnet BTQ.',
     href: 'https://pool.bitcoinquantum.com',
     cta: 'Join the pool',
+    external: true,
+  },
+  {
+    tag: 'Faucet',
+    title: 'Testnet faucet',
+    body: 'Claim testnet BTQ (tBTQ) for your v0.6.0 Dilithium5 P2MR wallet address to test transactions.',
+    href: 'https://faucet.bitcoinquantum.com',
+    cta: 'Open faucet',
     external: true,
   },
 ];
