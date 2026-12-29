@@ -14,7 +14,7 @@ const DESC =
   'addresses, mining, and migration work on a live network.';
 
 export const metadata: Metadata = {
-  title: 'Guides',
+  title: 'Quantum-Secure Bitcoin Guides',
   description: DESC,
   keywords: [
     'quantum-secure Bitcoin guides',
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: '/guides' },
   ...socialMeta({
-    title: 'Guides | Bitcoin Quantum',
+    title: 'Quantum-Secure Bitcoin Guides | Bitcoin Quantum',
     description: DESC,
     path: '/guides',
   }),

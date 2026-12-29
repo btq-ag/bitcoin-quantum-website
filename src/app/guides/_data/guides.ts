@@ -31,7 +31,19 @@ export function guideDateModified(guide: GuideListing): string {
   return guide.changes?.[0]?.date ?? guide.dateModified;
 }
 
-export const RELEASED_GUIDES: GuideListing[] = [
+/**
+ * Identity function whose `const` type parameter keeps each `slug` as a string
+ * literal, so `GuideSlug` below is the exact union of registered slugs rather
+ * than `string`. Elements still type as `GuideListing`, so optional fields
+ * such as `changes` stay readable on every entry.
+ */
+function defineGuides<const S extends string>(
+  guides: readonly (GuideListing & { slug: S })[]
+): readonly (GuideListing & { slug: S })[] {
+  return guides;
+}
+
+export const RELEASED_GUIDES = defineGuides([
   {
     slug: 'signature-migration',
     href: '/guides/quantum-secure-bitcoin/signature-migration',
@@ -100,4 +112,19 @@ export const RELEASED_GUIDES: GuideListing[] = [
       'SHA-256 proof-of-work is unchanged, so existing ASICs work. The hard parts ' +
       'are paying miners in 15x-larger transactions and bootstrapping without stealth.',
   },
-];
+]);
+
+/** Every registered guide slug. A string outside this union is a type error. */
+export type GuideSlug = (typeof RELEASED_GUIDES)[number]['slug'];
+
+/**
+ * Look up a guide by slug. Pages that link to a guide read its title and href
+ * from here instead of repeating them, so a renamed guide cannot leave a stale
+ * link behind. The type already rules out unknown slugs; the throw covers a
+ * guide removed from the registry while a caller still names it.
+ */
+export function getGuide(slug: GuideSlug): GuideListing {
+  const guide = RELEASED_GUIDES.find((g) => g.slug === slug);
+  if (!guide) throw new Error(`getGuide: no guide with slug "${slug}"`);
+  return guide;
+}

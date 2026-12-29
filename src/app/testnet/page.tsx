@@ -13,7 +13,7 @@ const TESTNET_DESC =
   'and mine quantum-safe blocks using NIST-standardized post-quantum cryptography.';
 
 export const metadata: Metadata = {
-  title: 'Testnet',
+  title: 'Testnet: Download BTQ Core and Run a Node',
   description: TESTNET_DESC,
   keywords: [
     'Bitcoin Quantum testnet',
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: '/testnet' },
   ...socialMeta({
-    title: 'Testnet | Bitcoin Quantum',
+    title: 'Testnet: Download BTQ Core and Run a Node | Bitcoin Quantum',
     description: TESTNET_DESC,
     path: '/testnet',
   }),

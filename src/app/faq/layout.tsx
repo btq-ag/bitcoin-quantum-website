@@ -6,7 +6,7 @@ const FAQ_DESC =
   'BTQ vs Bitcoin differences, mining, security model, and the 21 million supply cap.';
 
 export const metadata: Metadata = {
-  title: 'FAQ',
+  title: 'FAQ: Quantum-Resistant Bitcoin Explained',
   description: FAQ_DESC,
   keywords: [
     'Bitcoin Quantum FAQ', 'BTQ questions',
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: '/faq' },
   ...socialMeta({
-    title: 'FAQ | Bitcoin Quantum',
+    title: 'FAQ: Quantum-Resistant Bitcoin Explained | Bitcoin Quantum',
     description: FAQ_DESC,
     path: '/faq',
     type: 'article',
