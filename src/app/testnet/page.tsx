@@ -75,7 +75,7 @@ const resources: Resource[] = [
   {
     tag: 'Binaries',
     title: 'Testnet release',
-    body: 'BTQ Core binaries for Windows and Linux, plus checksums. Always points at the latest tagged release. macOS users can build from source.',
+    body: 'BTQ Core binaries for Windows and Linux. Always points at the latest tagged release. Releases are not signed yet and ship without checksums. macOS users can build from source.',
     href: 'https://github.com/btq-ag/btq-core/releases',
     cta: 'Download',
     external: true,
